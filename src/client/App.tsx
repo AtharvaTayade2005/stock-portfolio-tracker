@@ -939,64 +939,20 @@ export const App: React.FC = () => {
       {/* ================= TOP COMMAND BAR ================= */}
       <header className="sticky top-0 z-30 agy-header-glass bg-[#0B1320]/85 text-white border-b border-slate-800 shadow-lg">
         <div className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          {/* Brand + Live NSE/BSE Indices */}
-          <div className="flex items-center gap-4 flex-wrap">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
-                <Flame className="w-4 h-4 text-[#00D09C]" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-semibold tracking-tight text-base text-white">
-                    KitePulse
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-400">
-                  NSE, BSE, MCX & Mutual Fund Portfolio Tracker
-                </p>
-              </div>
+          {/* Brand */}
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+              <Flame className="w-4 h-4 text-[#00D09C]" />
             </div>
-
-            {/* Live Authentic Indian Market Indices (NIFTY 50, SENSEX, NIFTY BANK) */}
-            <div className="hidden xl:flex items-center gap-2.5 pl-3 border-l border-slate-800">
-              {indices.map((idx) => {
-                const isUp = idx.change >= 0;
-                return (
-                  <div
-                    key={idx.symbol}
-                    className={`px-3 py-1.5 rounded-lg border flex items-center gap-2.5 ${
-                      isUp
-                        ? 'bg-emerald-950/30 border-emerald-500/25'
-                        : 'bg-rose-950/30 border-rose-500/25'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-medium text-slate-200">
-                          {idx.name}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2 mt-0.5 font-mono text-xs">
-                        <span className="font-semibold text-white">
-                          {idx.price.toLocaleString('en-IN', {
-                            minimumFractionDigits: 2,
-                            maximumFractionDigits: 2,
-                          })}
-                        </span>
-                        <span
-                          className={`text-[11px] font-medium ${
-                            isUp ? 'text-[#00D09C]' : 'text-[#FB7185]'
-                          }`}
-                        >
-                          {isUp ? '+' : ''}
-                          {idx.change.toFixed(2)} ({isUp ? '+' : ''}
-                          {idx.changePercent.toFixed(2)}%)
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-semibold tracking-tight text-base text-white">
+                  KitePulse
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-400">
+                NSE, BSE, MCX & Mutual Fund Portfolio Tracker
+              </p>
             </div>
           </div>
 
@@ -1066,6 +1022,45 @@ export const App: React.FC = () => {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* ================= LIVE BENCHMARK & SECTORAL INDICES RIBBON (11 NSE/BSE INDICES) ================= */}
+        <div
+          aria-label="Live NSE and BSE Market Indices"
+          className="bg-[#08101C]/95 px-4 py-2 border-t border-slate-800/80 flex items-center gap-2 overflow-x-auto"
+        >
+          {indices.map((idx) => {
+            const isUp = idx.change >= 0;
+            return (
+              <div
+                key={idx.symbol}
+                className={`px-2.5 py-1 rounded-lg border flex items-center gap-2 shrink-0 transition ${
+                  isUp
+                    ? 'bg-emerald-950/30 border-emerald-500/25'
+                    : 'bg-rose-950/30 border-rose-500/25'
+                }`}
+              >
+                <span className="text-[11px] font-semibold text-slate-200 whitespace-nowrap">
+                  {idx.name}
+                </span>
+                <span className="text-xs font-mono font-semibold text-white whitespace-nowrap">
+                  {idx.price.toLocaleString('en-IN', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })}
+                </span>
+                <span
+                  className={`text-[11px] font-mono font-medium whitespace-nowrap ${
+                    isUp ? 'text-[#00D09C]' : 'text-[#FB7185]'
+                  }`}
+                >
+                  {isUp ? '+' : ''}
+                  {idx.change.toFixed(2)} ({isUp ? '+' : ''}
+                  {idx.changePercent.toFixed(2)}%)
+                </span>
+              </div>
+            );
+          })}
         </div>
 
         {/* ================= MARKET BREADTH & PORTFOLIO SUMMARY RIBBON ================= */}
